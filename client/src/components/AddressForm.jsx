@@ -1,6 +1,6 @@
 import { Button, HelperText, Input, Label } from "@windmill/react-ui";
 import { useUser } from "context/UserContext";
-import { useForm } from "react-hook-form";
+import { useForm } "react-hook-form";
 import { Link } from "react-router-dom";
 
 const PaymentForm = ({ next }) => {
@@ -46,7 +46,13 @@ const PaymentForm = ({ next }) => {
             className="shadow appearance-none rounded w-full text-grey-darker mt-2 px-2 py-2 border focus:outline-none"
             type="text"
             name="email"
-            {...register("email", { required: "Required" })}
+            {...register("email", {
+              required: "Email required",
+              pattern: {
+                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                message: "Invalid email address",
+              },
+            })}
           />
           {errors.email && <HelperText valid={false}>{errors.email.message}</HelperText>}
         </Label>
