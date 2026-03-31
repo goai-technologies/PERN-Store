@@ -43,6 +43,7 @@ function App() {
         <Route index element={<ProductList />} />
         <Route path="/products/:slug/" element={<ProductDetails />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/forgot-password" element={<ForgotPasswordModal />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="*" element={<NotFound />}></Route>
       </Routes>
