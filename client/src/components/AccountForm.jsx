@@ -69,8 +69,7 @@ const AccountForm = ({ setShowSettings, userData }) => {
               {...register("email", {
                 required: "Email required",
                 pattern: {
-                  // eslint-disable-next-line no-useless-escape
-                  value: /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                  value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/,
                   message: "Email not valid",
                 },
               })}
